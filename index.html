@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f3ee" />
+  <link rel="icon" type="image/png" href="assets/ananasov-avatar.png" />
+  <title>ananasov — лучшие сборки & программы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5l7-1v7H3V5zM12 3l9-2v10h-9V3zM3 13h7v7l-7-1v-6zM12 13h9v10l-9-2v-8z"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6a5.5 5.5 0 0 0 1-8.8z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3H12a2 2 0 0 1 0-4h3a6 6 0 0 0 6-6c0-3-4-5-9-5z"/><circle cx="7" cy="10" r=".8"/><circle cx="10" cy="6" r=".8"/><circle cx="15" cy="7" r=".8"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/" data-route="/">
+      <img class="brand-avatar" src="assets/ananasov-avatar.png" alt="" />
+      <span class="brand-name">ananasov</span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Основная навигация">
+      <a class="nav-item" href="#/" data-route="/">Главная</a>
+      <a class="nav-item" href="#/windows" data-route="/windows">Сборки</a>
+      <a class="nav-item" href="#/software" data-route="/software">Программы</a>
+      <a class="nav-item" href="#/about" data-route="/about">О проекте</a>
+      <a class="nav-item" href="#/downloads" data-route="/downloads">Загрузки</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-button" id="searchButton" aria-label="Поиск" data-tooltip="Поиск"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-button" id="themeButton" aria-label="Сменить тему" data-tooltip="Тема"><svg class="theme-sun"><use href="#i-sun"/></svg><svg class="theme-moon"><use href="#i-moon"/></svg></button>
+      <button class="icon-button" id="paletteButton" aria-label="Цвет акцента" data-tooltip="Акцент"><svg><use href="#i-palette"/></svg></button>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <a class="footer-center" href="#/" data-route="/" aria-label="ananasov">
+      <img src="assets/ananasov-avatar.png" alt="" />
+      <p>Авторские сборки и приложения для Windows.</p>
+    </a>
+  </footer>
+
+  <audio id="catMeow" preload="auto" src="assets/cat-meow.mp3"></audio>
+
+  <button class="back-top" id="backTop" aria-label="Наверх"><svg><use href="#i-arrow"/></svg></button>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Поиск">
+    <div class="search-panel">
+      <div class="search-field">
+        <svg><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" placeholder="Поиск сборок и программ..." autocomplete="off" />
+        <button class="icon-button small" id="closeSearch" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div class="palette-popover" id="palettePopover" role="dialog" aria-label="Выбор акцентного цвета">
+    <p>Акцентный цвет</p>
+    <div class="palette-options">
+      <button class="palette-dot burgundy active" data-accent="burgundy" aria-label="Бордовый"></button>
+      <button class="palette-dot violet" data-accent="violet" aria-label="Фиолетовый"></button>
+      <button class="palette-dot blue" data-accent="blue" aria-label="Синий"></button>
+      <button class="palette-dot green" data-accent="green" aria-label="Зелёный"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg><use href="#i-check"/></svg></span>
+    <span id="toastText">Готово</span>
+  </div>
+
+  <script src="data.js?v=20"></script>
+  <script src="app.js?v=20"></script>
+</body>
+</html>
