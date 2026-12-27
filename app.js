@@ -18,8 +18,12 @@ function icon(name) {
 
 function buildCard(build) {
   const favorite = getFavorites().includes(build.id);
+  const downloadAction = build.officialUrl
+    ? `<a class="filled-button" href="${build.officialUrl}" target="_blank" rel="noopener noreferrer" aria-label="Открыть официальный сайт Microsoft">${icon('arrow')} Microsoft</a>`
+    : `<button class="filled-button download-action" data-name="${build.name}">${icon('download')} Скачать</button>`;
   return `<article class="product-card build-card reveal">
-    <div class="build-cover ${build.accent}">
+    <div class="build-cover ${build.accent}${build.screenshot?' has-cover-image':''}">
+      ${build.screenshot?`<img class="build-cover-image" src="${build.screenshot}" alt="">`:''}
       <div class="cover-top"><button class="favorite-button ${favorite?'active':''}" data-favorite="${build.id}" aria-label="В избранное">${icon('heart')}</button></div>
       <div class="cover-title"><small>${build.category}</small><strong>${build.name}</strong></div>
     </div>
@@ -29,7 +33,7 @@ function buildCard(build) {
       <p>${build.description}</p>
       <div class="card-actions">
         <a class="soft-button" href="#/build/${build.id}">Подробнее ${icon('chevron')}</a>
-        <button class="filled-button download-action" data-name="${build.name}">${icon('download')} Скачать</button>
+        ${downloadAction}
       </div>
     </div>
   </article>`;
@@ -126,24 +130,39 @@ function softwarePage() {
 }
 
 function buildDetail(build) {
+  const image = build.screenshot
+    ? `<img class="detail-cover-image" src="${build.screenshot}" alt="Скриншот Windows 10 Pro, версия 2004, сборка ОС 19041.1">`
+    : '';
+  const metadata = build.osBuild
+    ? `<div class="detail-meta"><div><small>Версия</small><strong>${build.version}</strong></div><div><small>Сборка ОС</small><strong>${build.osBuild}</strong></div><div><small>Размер ISO</small><strong>${build.size}</strong></div><div><small>SHA-256</small><strong>${build.sha256||'Не указано'}</strong></div></div>`
+    : `<div class="detail-meta"><div><small>Дата обновления</small><strong>${build.date}</strong></div><div><small>Размер ISO</small><strong>${build.size}</strong></div><div><small>Поддержка</small><strong>${build.support}</strong></div><div><small>Категория</small><strong>${build.category}</strong></div></div>`;
+  const download = build.officialUrl
+    ? `<a class="download-button" href="${build.officialUrl}" target="_blank" rel="noopener noreferrer">${icon('arrow')} Официальный сайт Microsoft</a><p class="download-note">ISO ananasovOS на этом сайте не размещён. Для получения Windows 10 перейдите на сайт Microsoft.</p>`
+    : `<button class="download-button download-action" data-name="${build.name}">${icon('download')} Скачать сборку</button>`;
+  const checksum = build.sha256
+    ? `<div class="sha-row"><code>${build.sha256}</code><button class="copy-sha" data-sha="${build.sha256}" aria-label="Копировать SHA-256">${icon('copy')}</button></div>`
+    : '';
+  const details = build.confirmedDetails
+    ? `<div class="detail-columns">${detailSection('Подтверждено скриншотом',build.confirmedDetails)}${detailSection('Не указано',build.unknownDetails)}${detailSection('Загрузка', ['ISO ananasovOS не размещён на сайте.', 'Для скачивания Windows 10 используйте официальный сайт Microsoft.'])}</div>`
+    : `<div class="detail-columns">${detailSection('Системные требования', build.requirements)}${detailSection('Что изменилось', build.changes)}${detailSection('Особенности сборки', build.features)}</div>`;
+  const gallery = build.screenshot
+    ? `<section class="screenshot-gallery"><div class="section-heading"><div><p class="section-kicker">Галерея</p><h2>Скриншот системы</h2></div></div><figure class="build-screenshot"><img src="${build.screenshot}" alt="Сведения о Windows 10 Pro: версия 2004, сборка ОС 19041.1"><figcaption>Информация о системе, представленная в пользовательском скриншоте.</figcaption></figure></section>`
+    : '';
   return `<section class="detail-hero">
     <div class="breadcrumbs reveal"><a href="#/">Главная</a>${icon('chevron')}<a href="#/windows">Windows</a>${icon('chevron')}<span>${build.name}</span></div>
     <div class="detail-layout reveal">
-      <div class="detail-cover ${build.accent}"><div class="cover-top" style="left:38px;right:38px"><button class="favorite-button ${getFavorites().includes(build.id)?'active':''}" data-favorite="${build.id}" aria-label="В избранное">${icon('heart')}</button></div><div class="detail-cover-content"><h1>${build.name}</h1><p>${build.description}</p></div></div>
+      <div class="detail-cover ${build.accent}${build.screenshot?' has-cover-image':''}">${image}<div class="cover-top" style="left:38px;right:38px"><button class="favorite-button ${getFavorites().includes(build.id)?'active':''}" data-favorite="${build.id}" aria-label="В избранное">${icon('heart')}</button></div><div class="detail-cover-content"><h1>${build.name}</h1><p>${build.description}</p></div></div>
       <aside class="detail-panel">
-        <div class="status-row"><strong>${build.version}</strong><span class="status-pill"><span></span>${build.status}</span></div>
-        <div class="detail-meta"><div><small>Дата обновления</small><strong>${build.date}</strong></div><div><small>Размер ISO</small><strong>${build.size}</strong></div><div><small>Поддержка</small><strong>${build.support}</strong></div><div><small>Категория</small><strong>${build.category}</strong></div></div>
-        <button class="download-button download-action" data-name="${build.name}">${icon('download')} Скачать сборку</button>
-        <div class="sha-row"><code>${sha}</code><button class="copy-sha" data-sha="${sha}" aria-label="Копировать SHA-256">${icon('copy')}</button></div>
+        <div class="status-row"><strong>${build.type}</strong><span class="status-pill${build.officialUrl?' status-unavailable':''}"><span></span>${build.status}</span></div>
+        ${metadata}
+        ${download}
+        ${checksum}
       </aside>
     </div>
   </section>
   <section class="detail-content">
-    <div class="detail-columns">
-      ${detailSection('Системные требования', build.requirements)}
-      ${detailSection('Что изменилось', build.changes)}
-      ${detailSection('Особенности сборки', build.features)}
-    </div>
+    ${details}
+    ${gallery}
   </section>`;
 }
 
@@ -181,7 +200,7 @@ function downloadsPage() {
   return `<section class="page">
     <div class="catalog-head reveal"><div><p class="section-kicker">Центр загрузок</p><h1>Загрузки</h1><p>Сборки и приложения проекта ananasov.</p></div></div>
     <div class="catalog-grid reveal">${data.builds.length||data.software.length?[
-      ...data.builds.map(build=>`<article class="product-card software-card"><div class="app-icon">${icon('windows')}</div><div class="app-footer"><div><h3>${build.name}</h3><p>${build.size}</p></div><button class="round-arrow download-action" data-name="${build.name}" aria-label="Скачать">${icon('download')}</button></div></article>`),
+      ...data.builds.map(build=>`<article class="product-card software-card"><div class="app-icon">${icon('windows')}</div><div class="app-footer"><div><h3>${build.name}</h3><p>${build.size}</p></div>${build.officialUrl?`<a class="round-arrow" href="${build.officialUrl}" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт Microsoft">${icon('arrow')}</a>`:`<button class="round-arrow download-action" data-name="${build.name}" aria-label="Скачать">${icon('download')}</button>`}</div></article>`),
       ...data.software.map(item=>`<article class="product-card software-card"><div class="app-icon">${icon('app')}</div><div class="app-footer"><div><h3>${item.name}</h3><p>${item.size}</p></div><button class="round-arrow download-action" data-name="${item.name}" aria-label="Скачать">${icon('download')}</button></div></article>`)
     ].join(''):`<div class="empty-state"><div>${icon('download')}<h3>Загрузок пока нет</h3><p>Релизы появятся здесь после публикации.</p></div></div>`}</div>
   </section>`;
@@ -332,7 +351,7 @@ document.getElementById('closeSearch').addEventListener('click',()=>searchOverla
 searchOverlay.addEventListener('click',event=>{if(event.target===searchOverlay)searchOverlay.classList.remove('open')});
 function renderSearch(query) {
   const q=query.trim().toLowerCase();
-  const results=[...data.builds.map(x=>({name:x.name,sub:x.version,type:'Сборка',href:'#/build/'+x.id})),...data.software.map(x=>({name:x.name,sub:x.version,type:'Программа',href:'#/software/'+x.id}))].filter(x=>!q||`${x.name} ${x.sub} ${x.type}`.toLowerCase().includes(q));
+  const results=[...data.builds.map(x=>({name:x.name,sub:`${x.type} · ${x.version}`,type:'Сборка',href:'#/build/'+x.id})),...data.software.map(x=>({name:x.name,sub:x.version,type:'Программа',href:'#/software/'+x.id}))].filter(x=>!q||`${x.name} ${x.sub} ${x.type}`.toLowerCase().includes(q));
   searchResults.innerHTML=results.length?results.map(x=>`<a class="search-result" href="${x.href}"><span class="search-result-icon">${icon(x.type==='Сборка'?'windows':'app')}</span><span><strong>${x.name}</strong><small>${x.sub}</small></span><span>${x.type}</span></a>`).join(''):'<div class="empty-state"><div>'+icon('search')+'<h3>Ничего не найдено</h3><p>Попробуйте другое название.</p></div></div>';
 }
 globalSearch.addEventListener('input',()=>renderSearch(globalSearch.value));
