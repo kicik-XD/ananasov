@@ -11,7 +11,8 @@ window.MYSOFTWARE_DATA = {
     sizeBytes: '3 281 059 840 байт',
     date: '28.12.2026',
     support: 'Активная поддержка',
-    status: 'Ссылка скоро появится',
+    status: 'Доступна для скачивания',
+    downloadUrl: 'https://pixeldrain.com/api/file/UosYoBQo?download',
     description: 'Сборка Windows 10 Pro с авторской настройкой.',
     screenshot: 'assets/ananasovos-windows10-pro-2004.png',
     requirements: [
