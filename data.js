@@ -12,7 +12,7 @@ window.MYSOFTWARE_DATA = {
     date: '28.12.2026',
     support: 'Активная поддержка',
     status: 'Доступна для скачивания',
-    downloadUrl: 'https://pixeldrain.com/api/file/UosYoBQo?download',
+    downloadUrl: 'https://pixeldrain.com/u/UosYoBQo',
     description: 'Сборка Windows 10 Pro с авторской настройкой.',
     screenshot: 'assets/ananasovos-windows10-pro-2004.png',
     requirements: [

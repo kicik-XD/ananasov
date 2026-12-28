@@ -19,7 +19,7 @@ function icon(name) {
 function buildCard(build) {
   const favorite = getFavorites().includes(build.id);
   const downloadAction = build.downloadUrl
-    ? `<a class="filled-button" href="${build.downloadUrl}" target="_blank" rel="noopener noreferrer">${icon('download')} Скачать</a>`
+    ? `<a class="filled-button" href="${build.downloadUrl}" target="_blank" rel="noopener noreferrer">${icon('download')} ananasovOS 10.iso ~ pixeldrain</a>`
     : `<button class="filled-button download-action" data-name="${build.name}">${icon('download')} Ссылка скоро появится</button>`;
   return `<article class="product-card build-card reveal">
     <div class="build-cover ${build.accent}${build.screenshot?' has-cover-image':''}">
@@ -137,7 +137,7 @@ function buildDetail(build) {
     ? `<div class="detail-meta"><div><small>Редакция</small><strong>${build.type}</strong></div><div><small>Версия</small><strong>${build.version}</strong></div><div><small>Сборка ОС</small><strong>${build.osBuild}</strong></div><div><small>Размер ISO</small><strong>${build.size}<br>${build.sizeBytes||''}</strong></div><div><small>Дата релиза</small><strong>${build.date}</strong></div><div><small>Поддержка</small><strong>${build.support}</strong></div></div>`
     : `<div class="detail-meta"><div><small>Дата обновления</small><strong>${build.date}</strong></div><div><small>Размер ISO</small><strong>${build.size}</strong></div><div><small>Поддержка</small><strong>${build.support}</strong></div><div><small>Категория</small><strong>${build.category}</strong></div></div>`;
   const download = build.downloadUrl
-    ? `<a class="download-button" href="${build.downloadUrl}" target="_blank" rel="noopener noreferrer">${icon('download')} Скачать сборку</a><p class="download-note">Файл загружается со внешнего хостинга. Локальный путь ISO не публикуется.</p>`
+    ? `<a class="download-button" href="${build.downloadUrl}" target="_blank" rel="noopener noreferrer">${icon('download')} ananasovOS 10.iso ~ pixeldrain</a><p class="download-note">Файл загружается со внешнего хостинга. Локальный путь ISO не публикуется.</p>`
     : `<button class="download-button download-action" data-name="${build.name}">${icon('download')} Ссылка скоро появится</button><p class="download-note">ISO ananasovOS не размещён на этом сайте. Локальный ISO-файл не публикуется.</p>`;
   const details = build.requirements
     ? `<div class="detail-columns">${detailSection('Системные требования', build.requirements)}${detailSection('Что изменилось', build.changes)}${detailSection('Особенности сборки', build.features)}</div>`
@@ -196,7 +196,7 @@ function downloadsPage() {
   return `<section class="page">
     <div class="catalog-head reveal"><div><p class="section-kicker">Центр загрузок</p><h1>Загрузки</h1><p>Сборки и приложения проекта ananasov.</p></div></div>
     <div class="catalog-grid reveal">${data.builds.length||data.software.length?[
-      ...data.builds.map(build=>`<article class="product-card software-card"><div class="app-icon">${icon('windows')}</div><div class="app-footer"><div><h3>${build.name}</h3><p>${build.size}</p></div>${build.downloadUrl?`<a class="round-arrow" href="${build.downloadUrl}" target="_blank" rel="noopener noreferrer" aria-label="Скачать ${build.name}">${icon('download')}</a>`:`<button class="round-arrow download-action" data-name="${build.name}" aria-label="Ссылка скоро появится">${icon('download')}</button>`}</div></article>`),
+      ...data.builds.map(build=>`<article class="product-card software-card"><div class="app-icon">${icon('windows')}</div><div class="app-footer"><div><h3>${build.name}</h3><p>${build.size}</p></div>${build.downloadUrl?`<a class="round-arrow" href="${build.downloadUrl}" target="_blank" rel="noopener noreferrer" aria-label="ananasovOS 10.iso ~ pixeldrain">${icon('download')}</a>`:`<button class="round-arrow download-action" data-name="${build.name}" aria-label="Ссылка скоро появится">${icon('download')}</button>`}</div></article>`),
       ...data.software.map(item=>`<article class="product-card software-card"><div class="app-icon">${icon('app')}</div><div class="app-footer"><div><h3>${item.name}</h3><p>${item.size}</p></div><button class="round-arrow download-action" data-name="${item.name}" aria-label="Скачать">${icon('download')}</button></div></article>`)
     ].join(''):`<div class="empty-state"><div>${icon('download')}<h3>Загрузок пока нет</h3><p>Релизы появятся здесь после публикации.</p></div></div>`}</div>
   </section>`;
